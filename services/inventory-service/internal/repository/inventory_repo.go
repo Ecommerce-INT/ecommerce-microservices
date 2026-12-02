@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"com.ecommerce/inventory-service/internal/model"
@@ -77,6 +78,9 @@ type StockTransition struct {
 // DeductStock atomically decrements product inventory and retrieves before & after states
 // in a single roundtrip via PostgreSQL 18's RETURNING OLD, NEW capability.
 func (r *InventoryRepository) DeductStock(ctx context.Context, productName string, amount int) (*StockTransition, error) {
+	if amount <= 0 {
+		return nil, fmt.Errorf("stock deduction amount must be positive")
+	}
 	if r.db.Pool == nil {
 		return &StockTransition{
 			ProductName:      productName,

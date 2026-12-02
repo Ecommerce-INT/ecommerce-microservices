@@ -120,3 +120,5 @@ Comprehensive project documentation is available in the [`docs/`](docs/) directo
 ## License
 
 [MIT](LICENSE)
+
+For existing database volumes, follow the [PostgreSQL 18 upgrade procedure](docs/postgresql-18-upgrade.md) before changing images.

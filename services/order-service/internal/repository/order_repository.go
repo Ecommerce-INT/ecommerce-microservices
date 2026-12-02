@@ -107,7 +107,10 @@ func (r *OrderRepository) FindAllCarts(ctx context.Context) ([]model.CartDto, er
 
 	carts := make([]model.CartDto, 0, len(rows))
 	for _, row := range rows {
-		orders, _ := r.findOrdersByCartId(ctx, row.CartId)
+		orders, err := r.findOrdersByCartId(ctx, row.CartId)
+		if err != nil {
+			return nil, err
+		}
 		carts = append(carts, row.toDto(orders))
 	}
 	return carts, nil
@@ -151,7 +154,10 @@ func (r *OrderRepository) FindAllCartsPaged(ctx context.Context, page, size int,
 
 	carts := make([]model.CartDto, 0, len(rows))
 	for _, row := range rows {
-		orders, _ := r.findOrdersByCartId(ctx, row.CartId)
+		orders, err := r.findOrdersByCartId(ctx, row.CartId)
+		if err != nil {
+			return nil, 0, err
+		}
 		carts = append(carts, row.toDto(orders))
 	}
 	return carts, total, nil
@@ -174,7 +180,10 @@ func (r *OrderRepository) FindCartById(ctx context.Context, id int) (*model.Cart
 		return nil, err
 	}
 
-	orders, _ := r.findOrdersByCartId(ctx, row.CartId)
+	orders, err := r.findOrdersByCartId(ctx, row.CartId)
+	if err != nil {
+		return nil, err
+	}
 	cart := row.toDto(orders)
 	return &cart, nil
 }
@@ -237,7 +246,10 @@ func (r *OrderRepository) UpdateCart(ctx context.Context, id int, cart model.Car
 		}
 		return nil, err
 	}
-	orders, _ := r.findOrdersByCartId(ctx, row.CartId)
+	orders, err := r.findOrdersByCartId(ctx, row.CartId)
+	if err != nil {
+		return nil, err
+	}
 	c := row.toDto(orders)
 	return &c, nil
 }
